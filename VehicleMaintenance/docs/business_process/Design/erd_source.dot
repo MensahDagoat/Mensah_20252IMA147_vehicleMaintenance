@@ -1,0 +1,36 @@
+
+digraph ERD {
+  graph [rankdir=TB, bgcolor="white", pad="0.30", nodesep="0.42", ranksep="0.75", splines=polyline, fontname="Arial", label="Vehicle Maintenance Tracking System — Logical ERD (3NF)", labelloc=t, fontsize=21];
+  node [shape=plain, fontname="Arial"];
+  edge [fontname="Arial", fontsize=9, color="#334155", penwidth=1.25, arrowsize=1.15, dir=both, arrowtail=tee];
+
+  VEHICLE_MODEL [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#dbeafe"><B>VEHICLE_MODEL</B></TD></TR><TR><TD ALIGN="LEFT">PK model_id</TD></TR><TR><TD ALIGN="LEFT">UQ model_name</TD></TR></TABLE>>];
+  VEHICLE_TYPE [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#dbeafe"><B>VEHICLE_TYPE</B></TD></TR><TR><TD ALIGN="LEFT">PK vehicle_type_id</TD></TR><TR><TD ALIGN="LEFT">UQ vehicle_type_name</TD></TR></TABLE>>];
+  VEHICLE [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#bfdbfe"><B>VEHICLE</B></TD></TR><TR><TD ALIGN="LEFT">PK vehicle_id</TD></TR><TR><TD ALIGN="LEFT">FK model_id</TD></TR><TR><TD ALIGN="LEFT">FK vehicle_type_id</TD></TR><TR><TD ALIGN="LEFT">year_of_manufacture</TD></TR><TR><TD ALIGN="LEFT">load_capacity</TD></TR></TABLE>>];
+
+  VEHICLE_OPERATION [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#dcfce7"><B>VEHICLE_OPERATION</B></TD></TR><TR><TD ALIGN="LEFT">PK, FK vehicle_id</TD></TR><TR><TD ALIGN="LEFT">usage_hours</TD></TR><TR><TD ALIGN="LEFT">actual_load</TD></TR><TR><TD ALIGN="LEFT">FK route_type_id</TD></TR><TR><TD ALIGN="LEFT">FK weather_condition_id</TD></TR><TR><TD ALIGN="LEFT">FK road_condition_id</TD></TR><TR><TD ALIGN="LEFT">delivery_times</TD></TR><TR><TD ALIGN="LEFT">impact_on_efficiency</TD></TR></TABLE>>];
+  VEHICLE_HEALTH [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#dcfce7"><B>VEHICLE_HEALTH</B></TD></TR><TR><TD ALIGN="LEFT">PK, FK vehicle_id</TD></TR><TR><TD ALIGN="LEFT">engine_temperature</TD></TR><TR><TD ALIGN="LEFT">tire_pressure</TD></TR><TR><TD ALIGN="LEFT">fuel_consumption</TD></TR><TR><TD ALIGN="LEFT">battery_status</TD></TR><TR><TD ALIGN="LEFT">vibration_levels</TD></TR><TR><TD ALIGN="LEFT">oil_quality</TD></TR><TR><TD ALIGN="LEFT">FK brake_condition_id</TD></TR><TR><TD ALIGN="LEFT">predictive_score</TD></TR></TABLE>>];
+  MAINTENANCE_RECORD [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#fef3c7"><B>MAINTENANCE_RECORD</B></TD></TR><TR><TD ALIGN="LEFT">PK maintenance_record_id</TD></TR><TR><TD ALIGN="LEFT">FK, UQ vehicle_id</TD></TR><TR><TD ALIGN="LEFT">last_maintenance_date</TD></TR><TR><TD ALIGN="LEFT">FK maintenance_type_id</TD></TR><TR><TD ALIGN="LEFT">maintenance_cost</TD></TR><TR><TD ALIGN="LEFT">failure_history</TD></TR><TR><TD ALIGN="LEFT">anomalies_detected</TD></TR><TR><TD ALIGN="LEFT">maintenance_required</TD></TR><TR><TD ALIGN="LEFT">downtime_maintenance</TD></TR></TABLE>>];
+
+  ROUTE_TYPE [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#dbeafe"><B>ROUTE_TYPE</B></TD></TR><TR><TD ALIGN="LEFT">PK route_type_id</TD></TR><TR><TD ALIGN="LEFT">UQ route_name</TD></TR></TABLE>>];
+  WEATHER_CONDITION [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#dbeafe"><B>WEATHER_CONDITION</B></TD></TR><TR><TD ALIGN="LEFT">PK weather_condition_id</TD></TR><TR><TD ALIGN="LEFT">UQ weather_name</TD></TR></TABLE>>];
+  ROAD_CONDITION [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#dbeafe"><B>ROAD_CONDITION</B></TD></TR><TR><TD ALIGN="LEFT">PK road_condition_id</TD></TR><TR><TD ALIGN="LEFT">UQ road_condition_name</TD></TR></TABLE>>];
+  BRAKE_CONDITION [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#dbeafe"><B>BRAKE_CONDITION</B></TD></TR><TR><TD ALIGN="LEFT">PK brake_condition_id</TD></TR><TR><TD ALIGN="LEFT">UQ brake_condition_name</TD></TR></TABLE>>];
+  MAINTENANCE_TYPE [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#dbeafe"><B>MAINTENANCE_TYPE</B></TD></TR><TR><TD ALIGN="LEFT">PK maintenance_type_id</TD></TR><TR><TD ALIGN="LEFT">UQ maintenance_type_name</TD></TR></TABLE>>];
+
+  {rank=min; VEHICLE}
+  {rank=same; VEHICLE_OPERATION; VEHICLE_HEALTH; MAINTENANCE_RECORD}
+  {rank=same; VEHICLE_MODEL; VEHICLE_TYPE; ROUTE_TYPE; WEATHER_CONDITION; ROAD_CONDITION; BRAKE_CONDITION; MAINTENANCE_TYPE}
+
+  VEHICLE -> VEHICLE_OPERATION [arrowhead=odottee, xlabel="1 : 0..1"];
+  VEHICLE -> VEHICLE_HEALTH [arrowhead=odottee, xlabel="1 : 0..1"];
+  VEHICLE -> MAINTENANCE_RECORD [arrowhead=odottee, xlabel="1 : 0..1"];
+
+  VEHICLE_MODEL -> VEHICLE [arrowhead=crow, xlabel="1 : many"];
+  VEHICLE_TYPE -> VEHICLE [arrowhead=crow, xlabel="1 : many"];
+  ROUTE_TYPE -> VEHICLE_OPERATION [arrowhead=crow, xlabel="1 : many"];
+  WEATHER_CONDITION -> VEHICLE_OPERATION [arrowhead=crow, xlabel="1 : many"];
+  ROAD_CONDITION -> VEHICLE_OPERATION [arrowhead=crow, xlabel="1 : many"];
+  BRAKE_CONDITION -> VEHICLE_HEALTH [arrowhead=crow, xlabel="1 : many"];
+  MAINTENANCE_TYPE -> MAINTENANCE_RECORD [arrowhead=crow, xlabel="1 : many"];
+}
