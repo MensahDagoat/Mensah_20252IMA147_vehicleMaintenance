@@ -93,19 +93,19 @@ The original CSV dataset is preserved in the `Data/` directory without modificat
 
    Phase 3 – Database (PDB) Creation and Configuration
 
-### Overview
+    Overview
 Phase III focused on creating and configuring an Oracle Pluggable Database (PDB) for the Vehicle Maintenance Tracking System using Oracle Database 21c XE.
 
     Database Configuration
 
-- **PDB Name:** `C_20252IMA147_NISE_VEHMAINT_DB`
-- **Administrator:** `NISE_ADMIN`
-- **Database:** Oracle Database 21c XE
-- **Default Tablespace:** `VEHMAINT_DATA`
-- **Temporary Tablespace:** `VEHMAINT_TEMP`
-- **Index Tablespace:** `VEHMAINT_IDX`
-- **Archive Logging:** Enabled (ARCHIVELOG)
-- **HTTPS Port:** `5547`
+-  PDB Name: `C_20252IMA147_NISE_VEHMAINT_DB`
+-  Administrator: `NISE_ADMIN`
+-  Database: Oracle Database 21c XE
+-  Default Tablespace: `VEHMAINT_DATA`
+-  Temporary Tablespace: `VEHMAINT_TEMP`
+-  Index Tablespace: `VEHMAINT_IDX`
+-  Archive Logging: Enabled (ARCHIVELOG)
+-  HTTPS Port: `5547`
 
     Tablespaces
 
@@ -171,5 +171,51 @@ Phase 4 focused on implementing the physical database design, enforcing data int
 - Database execution evidence.
 
 All database implementation and data validation tests were executed successfully.
+
+
+   Phase 5 – PL/SQL Development
+
+Phase 5 focused on implementing business logic, automation,
+analytical queries, exception handling and transaction management.
+
+    Procedures
+- Update maintenance status.
+- Update maintenance cost.
+- Adjust maintenance cost.
+
+    Functions
+- Retrieve vehicle maintenance cost.
+- Check whether a vehicle is overloaded.
+- Calculate days since last maintenance.
+
+    Package
+The vehicle maintenance package implements individual and bulk
+maintenance status updates using a private validation procedure,
+an explicit cursor, BULK COLLECT and FORALL.
+
+    Window Functions
+- DENSE_RANK: Rank vehicles by maintenance cost.
+- LAG: Compare consecutive maintenance costs.
+- SUM OVER: Calculate cumulative maintenance costs.
+
+    Testing and Verification
+- All 8 PL/SQL objects compiled successfully.
+- Zero compilation errors.
+- Normal, boundary and invalid input tests passed.
+- Bulk processing successfully updated 137 records during testing.
+- COMMIT, ROLLBACK and SAVEPOINT were demonstrated.
+- Rollback verification confirmed that original data was preserved.
+
+    Phase 5 Deliverables
+- [PL/SQL Documentation](plsql/README.md)
+- [Procedures](plsql/procedures/)
+- [Functions](plsql/functions/)
+- [Packages](plsql/packages/)
+- [Analytical Queries](plsql/analytics/)
+- [Test Scripts](tests/)
+- [Test Results](tests/phase5_test_results.md)
+- [Screenshots](screenshots/)
+
+  Phase 5 Status: Completed
    
    
