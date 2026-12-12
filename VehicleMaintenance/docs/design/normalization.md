@@ -39,15 +39,24 @@ Because the primary key is the single attribute `Vehicle_ID`, no partial depende
 | 3 | Chevy Silverado | 2022 | Van | 4181 | Rural | 2.901 | 3.006 | 2023-03-17 | Oil Change | 412.483 | 120.000 | 55.000 | 13.007 | 50.000 | 4.985 | 70.109 | Good | 1 | 1 | 0.455 | 1 | Clear | Highway | 48.628 | 1.365 | 0.100 |
 
 ## 5. 3NF — Third Normal Form
-3NF removes non-key attributes that depend on other non-key descriptors and separates repeated category descriptions into reference relations. The design below retains every source field. The category identifiers shown in the design are new surrogate keys for the relational model; they are not added to or substituted into the raw CSV.
+A relation is in 3NF when it is in 2NF and every non-key attribute depends on a candidate key, the whole key, and nothing but the key. The inspected source has a single-column candidate key, `Vehicle_ID`, so it has no partial dependencies. The source fields alone do not establish a clear non-key-to-non-key dependency that would justify claiming a specific transitive-dependency removal. For that reason, this report does **not** claim that every table split below removes a proven transitive dependency from the original CSV.
 
-### Dependencies separated
-- Repeated model descriptions are moved to `VEHICLE_MODEL`; each `model_id` identifies one model label.
-- Repeated vehicle-type labels are moved to `VEHICLE_TYPE`.
-- Maintenance-type labels are moved to `MAINTENANCE_TYPE`.
-- Route, weather, road and brake-condition labels are moved to their own reference tables.
-- These splits reduce repeated descriptive text and make category values controlled. No dependency such as `Make_and_Model → Vehicle_Type` is assumed: the source shows both vehicle types for each model, so vehicle type remains an attribute of the vehicle.
-- No many-to-many relationship or list-valued field is present in the supplied CSV, so no junction table is justified by this source.
+Instead, the proposed logical design separates the wide source into vehicle, operation, health and maintenance subject areas, and moves repeated category labels into reference tables. This makes the data easier to manage and helps enforce consistent category values. Under the functional dependencies stated below, each proposed relation has its descriptive attributes determined by a key. The category identifiers are new surrogate keys created for the relational design; they are not present in, and do not alter, the untouched raw CSV.
+
+### Reference tables and their functional dependencies
+The following dependencies apply **inside the proposed reference tables**. They explain how each reference row is identified; by themselves, they are not proof that the original CSV contained a transitive dependency.
+
+- `VEHICLE_MODEL`: `model_id → model_name`.
+- `VEHICLE_TYPE`: `vehicle_type_id → vehicle_type_name`.
+- `MAINTENANCE_TYPE`: `maintenance_type_id → maintenance_type_name`.
+- `ROUTE_TYPE`: `route_type_id → route_name`.
+- `WEATHER_CONDITION`: `weather_condition_id → weather_name`.
+- `ROAD_CONDITION`: `road_condition_id → road_condition_name`.
+- `BRAKE_CONDITION`: `brake_condition_id → brake_condition_name`.
+
+The remaining vehicle-specific attributes are stored in `VEHICLE`, `VEHICLE_OPERATION`, `VEHICLE_HEALTH` and `MAINTENANCE_RECORD`. Each of the first three uses `vehicle_id` as its key for the one-row-per-vehicle snapshot represented by this dataset. `MAINTENANCE_RECORD` uses its generated `maintenance_record_id` as its primary key and `vehicle_id` as a UNIQUE alternate key for this particular source grain. Thus, within the proposed design, the non-key attributes in each relation are determined by a candidate key. If the project later stores multiple maintenance events for one vehicle, `vehicle_id` must no longer be UNIQUE in `MAINTENANCE_RECORD`.
+
+No dependency such as `Make_and_Model → Vehicle_Type` is assumed: the source shows both vehicle types for each model, so vehicle type remains an attribute of the vehicle. No many-to-many relationship or list-valued field is present in the supplied CSV, so no junction table is justified by this source.
 
 ### Proposed 3NF relations
 1. `VEHICLE` — one row per source vehicle.
