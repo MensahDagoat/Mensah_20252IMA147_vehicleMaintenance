@@ -1,0 +1,214 @@
+CON_NAME 
+------------------------------
+C_20252IMA147_NISE_VEHMAINT_DB
+
+Savepoint created.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+PRIMARY KEY TEST - expected ORA-00001
+
+Error starting at line : 13 in command -
+INSERT INTO vehicle_model (model_id, model_name) VALUES (-901, 'TEST_OTHER_MODEL')
+Error report -
+ORA-00001: unique constraint (NISE_ADMIN.PK_VEHICLE_MODEL) violated
+
+https://docs.oracle.com/error-help/db/ora-00001/
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00001/
+UNIQUE TEST - expected ORA-00001
+
+Error starting at line : 15 in command -
+INSERT INTO vehicle_model (model_id, model_name) VALUES (-902, 'TEST_MODEL')
+Error report -
+ORA-00001: unique constraint (NISE_ADMIN.UQ_VEHICLE_MODEL_MODEL_NAME) violated
+
+https://docs.oracle.com/error-help/db/ora-00001/
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00001/
+NOT NULL TEST - expected ORA-01400
+
+Error starting at line : 17 in command -
+INSERT INTO vehicle_model (model_id, model_name) VALUES (-903, NULL)
+Error at Command Line : 17 Column : 64
+Error report -
+SQL Error: ORA-01400: cannot insert NULL into ("NISE_ADMIN"."VEHICLE_MODEL"."MODEL_NAME")
+
+https://docs.oracle.com/error-help/db/ora-01400/01400. 00000 -  "cannot insert NULL into (%s)"
+*Cause:    An attempt was made to insert NULL into previously listed objects.
+*Action:   These objects cannot accept NULL values. Reservable columns cannot
+           accept NULL values.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-01400/
+FOREIGN KEY TEST - expected ORA-02291
+
+Error starting at line : 19 in command -
+INSERT INTO vehicle VALUES (-902, -999, -901, 2020, 10)
+Error report -
+ORA-02291: integrity constraint (NISE_ADMIN.FK_VEHICLE_VEHICLE_MODEL) violated - parent key not found
+
+https://docs.oracle.com/error-help/db/ora-02291/
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-02291/
+CHECK TEST - expected ORA-02290
+
+Error starting at line : 21 in command -
+INSERT INTO vehicle VALUES (-903, -901, -901, 2020, -10)
+Error report -
+ORA-02290: check constraint (NISE_ADMIN.CK_VEHICLE_LOAD_CAPACITY) violated
+
+https://docs.oracle.com/error-help/db/ora-02290/
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-02290/
+DEFAULT TEST - expected ANOMALIES_DETECTED = 0
+
+1 row inserted.
+
+
+MAINTENANCE_RECORD_ID ANOMALIES_DETECTED
+--------------------- ------------------
+                 -901                  0
+
+
+Rollback complete.
+
+CLEANUP - expected 0
+
+TEST_ROWS_REMAINING
+-------------------
+                  0
+
+
+CONSTRAINT_NAME                                                                                                                  C TABLE_NAME                                                                                                                       STATUS   VALIDATED    
+-------------------------------------------------------------------------------------------------------------------------------- - -------------------------------------------------------------------------------------------------------------------------------- -------- -------------
+NN_BRAKE_CONDITION_BRAKE_CONDITION_ID                                                                                            C BRAKE_CONDITION                                                                                                                  ENABLED  VALIDATED    
+NN_BRAKE_CONDITION_BRAKE_CONDITION_NAME                                                                                          C BRAKE_CONDITION                                                                                                                  ENABLED  VALIDATED    
+PK_BRAKE_CONDITION                                                                                                               P BRAKE_CONDITION                                                                                                                  ENABLED  VALIDATED    
+UQ_BRAKE_CONDITION_BRAKE_CONDITION_NAME                                                                                          U BRAKE_CONDITION                                                                                                                  ENABLED  VALIDATED    
+CK_MAINTENANCE_RECORD_ANOMALIES_DETECTED                                                                                         C MAINTENANCE_RECORD                                                                                                               ENABLED  VALIDATED    
+CK_MAINTENANCE_RECORD_DOWNTIME_MAINTENANCE                                                                                       C MAINTENANCE_RECORD                                                                                                               ENABLED  VALIDATED    
+CK_MAINTENANCE_RECORD_FAILURE_HISTORY                                                                                            C MAINTENANCE_RECORD                                                                                                               ENABLED  VALIDATED    
+CK_MAINTENANCE_RECORD_MAINTENANCE_COST                                                                                           C MAINTENANCE_RECORD                                                                                                               ENABLED  VALIDATED    
+CK_MAINTENANCE_RECORD_MAINTENANCE_REQUIRED                                                                                       C MAINTENANCE_RECORD                                                                                                               ENABLED  VALIDATED    
+FK_MAINTENANCE_RECORD_MAINTENANCE_TYPE                                                                                           R MAINTENANCE_RECORD                                                                                                               ENABLED  VALIDATED    
+FK_MAINTENANCE_RECORD_VEHICLE                                                                                                    R MAINTENANCE_RECORD                                                                                                               ENABLED  VALIDATED    
+
+CONSTRAINT_NAME                                                                                                                  C TABLE_NAME                                                                                                                       STATUS   VALIDATED    
+-------------------------------------------------------------------------------------------------------------------------------- - -------------------------------------------------------------------------------------------------------------------------------- -------- -------------
+NN_MAINTENANCE_RECORD_ANOMALIES_DETECTED                                                                                         C MAINTENANCE_RECORD                                                                                                               ENABLED  VALIDATED    
+NN_MAINTENANCE_RECORD_DOWNTIME_MAINTENANCE                                                                                       C MAINTENANCE_RECORD                                                                                                               ENABLED  VALIDATED    
+NN_MAINTENANCE_RECORD_FAILURE_HISTORY                                                                                            C MAINTENANCE_RECORD                                                                                                               ENABLED  VALIDATED    
+NN_MAINTENANCE_RECORD_LAST_MAINTENANCE_DATE                                                                                      C MAINTENANCE_RECORD                                                                                                               ENABLED  VALIDATED    
+NN_MAINTENANCE_RECORD_MAINTENANCE_COST                                                                                           C MAINTENANCE_RECORD                                                                                                               ENABLED  VALIDATED    
+NN_MAINTENANCE_RECORD_MAINTENANCE_RECORD_ID                                                                                      C MAINTENANCE_RECORD                                                                                                               ENABLED  VALIDATED    
+NN_MAINTENANCE_RECORD_MAINTENANCE_REQUIRED                                                                                       C MAINTENANCE_RECORD                                                                                                               ENABLED  VALIDATED    
+NN_MAINTENANCE_RECORD_MAINTENANCE_TYPE_ID                                                                                        C MAINTENANCE_RECORD                                                                                                               ENABLED  VALIDATED    
+NN_MAINTENANCE_RECORD_VEHICLE_ID                                                                                                 C MAINTENANCE_RECORD                                                                                                               ENABLED  VALIDATED    
+PK_MAINTENANCE_RECORD                                                                                                            P MAINTENANCE_RECORD                                                                                                               ENABLED  VALIDATED    
+UQ_MAINTENANCE_RECORD_VEHICLE_ID                                                                                                 U MAINTENANCE_RECORD                                                                                                               ENABLED  VALIDATED    
+
+CONSTRAINT_NAME                                                                                                                  C TABLE_NAME                                                                                                                       STATUS   VALIDATED    
+-------------------------------------------------------------------------------------------------------------------------------- - -------------------------------------------------------------------------------------------------------------------------------- -------- -------------
+NN_MAINTENANCE_TYPE_MAINTENANCE_TYPE_ID                                                                                          C MAINTENANCE_TYPE                                                                                                                 ENABLED  VALIDATED    
+NN_MAINTENANCE_TYPE_MAINTENANCE_TYPE_NAME                                                                                        C MAINTENANCE_TYPE                                                                                                                 ENABLED  VALIDATED    
+PK_MAINTENANCE_TYPE                                                                                                              P MAINTENANCE_TYPE                                                                                                                 ENABLED  VALIDATED    
+UQ_MAINTENANCE_TYPE_MAINTENANCE_TYPE_NAME                                                                                        U MAINTENANCE_TYPE                                                                                                                 ENABLED  VALIDATED    
+NN_ROAD_CONDITION_ROAD_CONDITION_ID                                                                                              C ROAD_CONDITION                                                                                                                   ENABLED  VALIDATED    
+NN_ROAD_CONDITION_ROAD_CONDITION_NAME                                                                                            C ROAD_CONDITION                                                                                                                   ENABLED  VALIDATED    
+PK_ROAD_CONDITION                                                                                                                P ROAD_CONDITION                                                                                                                   ENABLED  VALIDATED    
+UQ_ROAD_CONDITION_ROAD_CONDITION_NAME                                                                                            U ROAD_CONDITION                                                                                                                   ENABLED  VALIDATED    
+NN_ROUTE_TYPE_ROUTE_NAME                                                                                                         C ROUTE_TYPE                                                                                                                       ENABLED  VALIDATED    
+NN_ROUTE_TYPE_ROUTE_TYPE_ID                                                                                                      C ROUTE_TYPE                                                                                                                       ENABLED  VALIDATED    
+PK_ROUTE_TYPE                                                                                                                    P ROUTE_TYPE                                                                                                                       ENABLED  VALIDATED    
+
+CONSTRAINT_NAME                                                                                                                  C TABLE_NAME                                                                                                                       STATUS   VALIDATED    
+-------------------------------------------------------------------------------------------------------------------------------- - -------------------------------------------------------------------------------------------------------------------------------- -------- -------------
+UQ_ROUTE_TYPE_ROUTE_NAME                                                                                                         U ROUTE_TYPE                                                                                                                       ENABLED  VALIDATED    
+CK_VEHICLE_LOAD_CAPACITY                                                                                                         C VEHICLE                                                                                                                          ENABLED  VALIDATED    
+CK_VEHICLE_YEAR_OF_MANUFACTURE                                                                                                   C VEHICLE                                                                                                                          ENABLED  VALIDATED    
+FK_VEHICLE_VEHICLE_MODEL                                                                                                         R VEHICLE                                                                                                                          ENABLED  VALIDATED    
+FK_VEHICLE_VEHICLE_TYPE                                                                                                          R VEHICLE                                                                                                                          ENABLED  VALIDATED    
+NN_VEHICLE_LOAD_CAPACITY                                                                                                         C VEHICLE                                                                                                                          ENABLED  VALIDATED    
+NN_VEHICLE_MODEL_ID                                                                                                              C VEHICLE                                                                                                                          ENABLED  VALIDATED    
+NN_VEHICLE_VEHICLE_ID                                                                                                            C VEHICLE                                                                                                                          ENABLED  VALIDATED    
+NN_VEHICLE_VEHICLE_TYPE_ID                                                                                                       C VEHICLE                                                                                                                          ENABLED  VALIDATED    
+NN_VEHICLE_YEAR_OF_MANUFACTURE                                                                                                   C VEHICLE                                                                                                                          ENABLED  VALIDATED    
+PK_VEHICLE                                                                                                                       P VEHICLE                                                                                                                          ENABLED  VALIDATED    
+
+CONSTRAINT_NAME                                                                                                                  C TABLE_NAME                                                                                                                       STATUS   VALIDATED    
+-------------------------------------------------------------------------------------------------------------------------------- - -------------------------------------------------------------------------------------------------------------------------------- -------- -------------
+CK_VEHICLE_HEALTH_BATTERY_STATUS                                                                                                 C VEHICLE_HEALTH                                                                                                                   ENABLED  VALIDATED    
+CK_VEHICLE_HEALTH_FUEL_CONSUMPTION                                                                                               C VEHICLE_HEALTH                                                                                                                   ENABLED  VALIDATED    
+CK_VEHICLE_HEALTH_OIL_QUALITY                                                                                                    C VEHICLE_HEALTH                                                                                                                   ENABLED  VALIDATED    
+CK_VEHICLE_HEALTH_PREDICTIVE_SCORE                                                                                               C VEHICLE_HEALTH                                                                                                                   ENABLED  VALIDATED    
+CK_VEHICLE_HEALTH_TIRE_PRESSURE                                                                                                  C VEHICLE_HEALTH                                                                                                                   ENABLED  VALIDATED    
+CK_VEHICLE_HEALTH_VIBRATION_LEVELS                                                                                               C VEHICLE_HEALTH                                                                                                                   ENABLED  VALIDATED    
+FK_VEHICLE_HEALTH_BRAKE_CONDITION                                                                                                R VEHICLE_HEALTH                                                                                                                   ENABLED  VALIDATED    
+FK_VEHICLE_HEALTH_VEHICLE                                                                                                        R VEHICLE_HEALTH                                                                                                                   ENABLED  VALIDATED    
+NN_VEHICLE_HEALTH_BATTERY_STATUS                                                                                                 C VEHICLE_HEALTH                                                                                                                   ENABLED  VALIDATED    
+NN_VEHICLE_HEALTH_ENGINE_TEMPERATURE                                                                                             C VEHICLE_HEALTH                                                                                                                   ENABLED  VALIDATED    
+NN_VEHICLE_HEALTH_FUEL_CONSUMPTION                                                                                               C VEHICLE_HEALTH                                                                                                                   ENABLED  VALIDATED    
+
+CONSTRAINT_NAME                                                                                                                  C TABLE_NAME                                                                                                                       STATUS   VALIDATED    
+-------------------------------------------------------------------------------------------------------------------------------- - -------------------------------------------------------------------------------------------------------------------------------- -------- -------------
+NN_VEHICLE_HEALTH_OIL_QUALITY                                                                                                    C VEHICLE_HEALTH                                                                                                                   ENABLED  VALIDATED    
+NN_VEHICLE_HEALTH_PREDICTIVE_SCORE                                                                                               C VEHICLE_HEALTH                                                                                                                   ENABLED  VALIDATED    
+NN_VEHICLE_HEALTH_TIRE_PRESSURE                                                                                                  C VEHICLE_HEALTH                                                                                                                   ENABLED  VALIDATED    
+NN_VEHICLE_HEALTH_VEHICLE_ID                                                                                                     C VEHICLE_HEALTH                                                                                                                   ENABLED  VALIDATED    
+NN_VEHICLE_HEALTH_VIBRATION_LEVELS                                                                                               C VEHICLE_HEALTH                                                                                                                   ENABLED  VALIDATED    
+PK_VEHICLE_HEALTH                                                                                                                P VEHICLE_HEALTH                                                                                                                   ENABLED  VALIDATED    
+NN_VEHICLE_MODEL_MODEL_ID                                                                                                        C VEHICLE_MODEL                                                                                                                    ENABLED  VALIDATED    
+NN_VEHICLE_MODEL_MODEL_NAME                                                                                                      C VEHICLE_MODEL                                                                                                                    ENABLED  VALIDATED    
+PK_VEHICLE_MODEL                                                                                                                 P VEHICLE_MODEL                                                                                                                    ENABLED  VALIDATED    
+UQ_VEHICLE_MODEL_MODEL_NAME                                                                                                      U VEHICLE_MODEL                                                                                                                    ENABLED  VALIDATED    
+CK_VEHICLE_OPERATION_ACTUAL_LOAD                                                                                                 C VEHICLE_OPERATION                                                                                                                ENABLED  VALIDATED    
+
+CONSTRAINT_NAME                                                                                                                  C TABLE_NAME                                                                                                                       STATUS   VALIDATED    
+-------------------------------------------------------------------------------------------------------------------------------- - -------------------------------------------------------------------------------------------------------------------------------- -------- -------------
+CK_VEHICLE_OPERATION_DELIVERY_TIMES                                                                                              C VEHICLE_OPERATION                                                                                                                ENABLED  VALIDATED    
+CK_VEHICLE_OPERATION_USAGE_HOURS                                                                                                 C VEHICLE_OPERATION                                                                                                                ENABLED  VALIDATED    
+FK_VEHICLE_OPERATION_ROAD_CONDITION                                                                                              R VEHICLE_OPERATION                                                                                                                ENABLED  VALIDATED    
+FK_VEHICLE_OPERATION_ROUTE_TYPE                                                                                                  R VEHICLE_OPERATION                                                                                                                ENABLED  VALIDATED    
+FK_VEHICLE_OPERATION_VEHICLE                                                                                                     R VEHICLE_OPERATION                                                                                                                ENABLED  VALIDATED    
+FK_VEHICLE_OPERATION_WEATHER_CONDITION                                                                                           R VEHICLE_OPERATION                                                                                                                ENABLED  VALIDATED    
+NN_VEHICLE_OPERATION_ACTUAL_LOAD                                                                                                 C VEHICLE_OPERATION                                                                                                                ENABLED  VALIDATED    
+NN_VEHICLE_OPERATION_DELIVERY_TIMES                                                                                              C VEHICLE_OPERATION                                                                                                                ENABLED  VALIDATED    
+NN_VEHICLE_OPERATION_IMPACT_ON_EFFICIENCY                                                                                        C VEHICLE_OPERATION                                                                                                                ENABLED  VALIDATED    
+NN_VEHICLE_OPERATION_ROAD_CONDITION_ID                                                                                           C VEHICLE_OPERATION                                                                                                                ENABLED  VALIDATED    
+NN_VEHICLE_OPERATION_ROUTE_TYPE_ID                                                                                               C VEHICLE_OPERATION                                                                                                                ENABLED  VALIDATED    
+
+CONSTRAINT_NAME                                                                                                                  C TABLE_NAME                                                                                                                       STATUS   VALIDATED    
+-------------------------------------------------------------------------------------------------------------------------------- - -------------------------------------------------------------------------------------------------------------------------------- -------- -------------
+NN_VEHICLE_OPERATION_USAGE_HOURS                                                                                                 C VEHICLE_OPERATION                                                                                                                ENABLED  VALIDATED    
+NN_VEHICLE_OPERATION_VEHICLE_ID                                                                                                  C VEHICLE_OPERATION                                                                                                                ENABLED  VALIDATED    
+NN_VEHICLE_OPERATION_WEATHER_CONDITION_ID                                                                                        C VEHICLE_OPERATION                                                                                                                ENABLED  VALIDATED    
+PK_VEHICLE_OPERATION                                                                                                             P VEHICLE_OPERATION                                                                                                                ENABLED  VALIDATED    
+NN_VEHICLE_TYPE_VEHICLE_TYPE_ID                                                                                                  C VEHICLE_TYPE                                                                                                                     ENABLED  VALIDATED    
+NN_VEHICLE_TYPE_VEHICLE_TYPE_NAME                                                                                                C VEHICLE_TYPE                                                                                                                     ENABLED  VALIDATED    
+PK_VEHICLE_TYPE                                                                                                                  P VEHICLE_TYPE                                                                                                                     ENABLED  VALIDATED    
+UQ_VEHICLE_TYPE_VEHICLE_TYPE_NAME                                                                                                U VEHICLE_TYPE                                                                                                                     ENABLED  VALIDATED    
+NN_WEATHER_CONDITION_WEATHER_CONDITION_ID                                                                                        C WEATHER_CONDITION                                                                                                                ENABLED  VALIDATED    
+NN_WEATHER_CONDITION_WEATHER_NAME                                                                                                C WEATHER_CONDITION                                                                                                                ENABLED  VALIDATED    
+PK_WEATHER_CONDITION                                                                                                             P WEATHER_CONDITION                                                                                                                ENABLED  VALIDATED    
+
+CONSTRAINT_NAME                                                                                                                  C TABLE_NAME                                                                                                                       STATUS   VALIDATED    
+-------------------------------------------------------------------------------------------------------------------------------- - -------------------------------------------------------------------------------------------------------------------------------- -------- -------------
+UQ_WEATHER_CONDITION_WEATHER_NAME                                                                                                U WEATHER_CONDITION                                                                                                                ENABLED  VALIDATED    
+
+89 rows selected. 
+

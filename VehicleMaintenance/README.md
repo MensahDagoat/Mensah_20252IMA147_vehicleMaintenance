@@ -142,5 +142,34 @@ Screenshots documenting the Phase III configuration are stored in `screenshots/`
     Result
 
 The project PDB was successfully created and configured. The administrator account, tablespaces, ARCHIVELOG mode, and HTTPS port were verified using SQL queries and Enterprise Manager.
+
+
+   Phase 4 – Tables and Data Loading
+
+Phase 4 focused on implementing the physical database design, enforcing data integrity, creating indexes and views, and loading the vehicle maintenance dataset into Oracle.
+
+    Implementation Results
+
+- 11 normalized tables created.
+- 89 constraints enabled and validated.
+- 28 indexes created.
+- 3 database views implemented.
+- 92,000 source records imported and cleaned.
+- 368,022 records loaded across the normalized tables.
+- Zero duplicate vehicle IDs.
+- Zero orphan records.
+- 70,655 vehicles identified as requiring maintenance.
+
+    Deliverables
+
+- Updated ERD and data dictionary.
+- Table creation and constraint scripts.
+- Index and view creation scripts.
+- Data staging, cleaning and loading scripts.
+- Constraint and referential integrity tests.
+- Validation and reporting queries.
+- Database execution evidence.
+
+All database implementation and data validation tests were executed successfully.
    
    

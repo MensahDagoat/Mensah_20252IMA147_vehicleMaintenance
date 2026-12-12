@@ -2,7 +2,7 @@
 
 **Nise Mensah | 20252IMA147 | Group C**
 
-Design for `C_20252IMA147_NISE_VEHMAINT_DB`. All tables use VEHMAINT_DATA; indexes use VEHMAINT_IDX. This is a proposed physical design, not yet executed.
+The physical database design has been implemented and validated in `C_20252IMA147_NISE_VEHMAINT_DB`. All 11 normalized tables use VEHMAINT_DATA, and their indexes use VEHMAINT_IDX.
 
 ## Table definitions and justification
 ### VEHICLE_MODEL
@@ -54,7 +54,7 @@ Operating snapshot. The source vehicle identifier is the shared primary/foreign 
 | route_type_id | NUMBER(10) | No | nn_vehicle_operation_route_type_id (NOT NULL); fk_vehicle_operation_route_type | References ROUTE_TYPE.route_type_id. |
 | weather_condition_id | NUMBER(10) | No | nn_vehicle_operation_weather_condition_id (NOT NULL); fk_vehicle_operation_weather_condition | References WEATHER_CONDITION.weather_condition_id. |
 | road_condition_id | NUMBER(10) | No | nn_vehicle_operation_road_condition_id (NOT NULL); fk_vehicle_operation_road_condition | References ROAD_CONDITION.road_condition_id. |
-| delivery_times | NUMBER | No | nn_vehicle_operation_delivery_times (NOT NULL); ck_vehicle_operation_delivery_times: delivery_times >= 0 | Recorded delivery-time measure; unit/meaning must be confirmed in Phase IV. Range rule protects valid numeric values. |
+| delivery_times | NUMBER | No | nn_vehicle_operation_delivery_times (NOT NULL); ck_vehicle_operation_delivery_times: delivery_times >= 0 | Recorded delivery-time measure; unit/meaning remains unconfirmed. Range rule protects valid numeric values. |
 | impact_on_efficiency | NUMBER | No | nn_vehicle_operation_impact_on_efficiency (NOT NULL) | Recorded efficiency-impact measure. |
 ### BRAKE_CONDITION
 Reference labels for brake condition. A generated surrogate key identifies each category; the label is unique. Repeated labels are stored once for consistency. Non-key attributes depend on the candidate key; no partial or established transitive dependency remains under the stated snapshot assumptions.
@@ -120,7 +120,7 @@ Treat source vehicle identifiers as immutable.
 If a correction is essential, insert the replacement parent, repoint children and remove the old parent in one transaction, validating uniqueness and foreign keys before commit.
 ## Design notes
 No many-to-many relationships are present. Vehicle operation, health and maintenance each allow zero or one child per vehicle. Lookup categories may have zero or many children; each child requires one category except brake condition, which allows zero or one.
-Numeric NUMBER without precision preserves source decimals; units and currency remain unspecified. Range rules are proposed and must be checked against staging before loading. No constraint forces actual load below capacity because overloads are meaningful observations. Engine temperature is not forced to 120. Maintenance records remain snapshots, not a multi-event history.
+Numeric NUMBER without precision preserves source decimals; units and currency remain unspecified. Range rules have been implemented and validated against the loaded data. No constraint forces actual load below capacity because overloads are meaningful observations. Engine temperature is not forced to 120. Maintenance records remain snapshots, not a multi-event history.
 ## Source mapping
 
 
@@ -156,3 +156,41 @@ All 27 source fields are retained; physical types are defined above.
 | Downtime_Maintenance | MAINTENANCE_RECORD.downtime_maintenance | Numeric; confirm unit. |
 | Impact_on_Efficiency | VEHICLE_OPERATION.impact_on_efficiency | Numeric; confirm scale/meaning. |
 
+## Index Justifications
+
+| Index | Purpose |
+|---|---|
+| IDX_VEHICLE_MODEL_ID | Supports vehicle model joins. |
+| IDX_VEHICLE_TYPE_ID | Supports vehicle type joins. |
+| IDX_OPERATION_ROUTE_TYPE_ID | Supports route-based queries. |
+| IDX_OPERATION_WEATHER_ID | Supports weather-based queries. |
+| IDX_OPERATION_ROAD_ID | Supports road-condition queries. |
+| IDX_HEALTH_BRAKE_ID | Supports brake-condition joins. |
+| IDX_RECORD_MAINTENANCE_TYPE | Supports maintenance category queries. |
+| IDX_RECORD_STATUS_DATE | Composite index supporting maintenance status and date filtering. |
+| IDX_MODEL_UPPER_NAME | Function-based index supporting case-insensitive model searches. |
+
+The remaining three vehicle_id foreign keys are covered by existing primary key or unique indexes. The 19 primary key and unique indexes enforce their respective constraints.
+
+All 28 indexes were created in VEHMAINT_IDX. The execution plan changed from a full table scan to an index range scan after creating the composite index. This comparison was performed before loading the data and does not establish an actual runtime improvement.
+
+## Database Views
+
+| View | Purpose | Verified Rows |
+|---|---|---:|
+| VW_VEHICLE_MAINTENANCE | Combines vehicle details and maintenance information for reporting. | 92,000 |
+| VW_MAINTENANCE_SUMMARY | Summarizes maintenance counts and costs by category. | 3 |
+| VW_SERVICE_REQUIRED | Read-only view displaying vehicles requiring maintenance. | 70,655 |
+
+## Data Loading and Validation
+
+- Raw records: 92,000
+- Cleaned records: 92,000
+- Invalid records detected: 0
+- Duplicate vehicle IDs: 0
+- Normalized records: 368,022
+- Orphan records: 0
+- Enabled and validated constraints: 89
+- All three views tested successfully.
+
+The database was populated and validated successfully without losing source records.
