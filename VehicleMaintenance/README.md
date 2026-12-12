@@ -62,5 +62,33 @@ Draw.io (diagrams.net)
 - [Business Process Diagram (PDF)](docs/business_process/business_process_diagram.drawio.pdf)
 - [Business Process Explanation (PDF)](docs/business_process/Business%20Process%20Explanation.pdf)
 
+
+   Phase 2 – Data Sourcing and Normalization
+
+    Dataset Information
+-   Dataset: Logistics Vehicle Maintenance History Dataset
+-   Source: [Kaggle – Logistics Vehicle Maintenance History Dataset](https://www.kaggle.com/datasets/datasetengineer/logistics-vehicle-maintenance-history-dataset)
+-   Licence:   [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+-   Records:   92,000
+-   Columns:   27
+
+    Data Quality Assessment
+The original dataset was inspected for missing values, duplicate records, and data inconsistencies. No missing cells or exact duplicate records were found. Some data quality issues were identified and documented for consideration during the implementation phase.
+
+    Database Design
+The dataset was analyzed and structured into 11 related entities to support the Vehicle Maintenance Tracking System.
+
+Normalization was documented from Unnormalized Form (UNF) through First Normal Form (1NF), Second Normal Form (2NF), and Third Normal Form (3NF).
+
+    Phase 2 Documents
+- [Dataset Card](Data/dataset_card.md)
+- [Normalization Report](docs/design/normalization.md)
+- [Entity Relationship Diagram (ERD)](docs/design/erd.png)
+- [ERD Source File](docs/design/erd_source.dot)
+- [Data Dictionary](docs/design/data_dictionary.md)
+
+    Data Storage
+The original CSV dataset is preserved in the `Data/` directory without modification. The data quality findings and proposed database structure are documented separately.
+
    
    
