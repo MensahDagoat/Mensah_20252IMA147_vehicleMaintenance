@@ -90,5 +90,57 @@ Normalization was documented from Unnormalized Form (UNF) through First Normal F
     Data Storage
 The original CSV dataset is preserved in the `Data/` directory without modification. The data quality findings and proposed database structure are documented separately.
 
+
+   Phase 3 – Database (PDB) Creation and Configuration
+
+### Overview
+Phase III focused on creating and configuring an Oracle Pluggable Database (PDB) for the Vehicle Maintenance Tracking System using Oracle Database 21c XE.
+
+    Database Configuration
+
+- **PDB Name:** `C_20252IMA147_NISE_VEHMAINT_DB`
+- **Administrator:** `NISE_ADMIN`
+- **Database:** Oracle Database 21c XE
+- **Default Tablespace:** `VEHMAINT_DATA`
+- **Temporary Tablespace:** `VEHMAINT_TEMP`
+- **Index Tablespace:** `VEHMAINT_IDX`
+- **Archive Logging:** Enabled (ARCHIVELOG)
+- **HTTPS Port:** `5547`
+
+    Tablespaces
+
+| Tablespace | Initial Size | Autoextend | Maximum Size |
+|---|---:|---|---:|
+| VEHMAINT_DATA | 100 MB | Yes | 1 GB |
+| VEHMAINT_IDX | 50 MB | Yes | 500 MB |
+| VEHMAINT_TEMP | 50 MB | Yes | 500 MB |
+
+All tablespaces use a 10 MB autoextend increment.
+
+    SQL Scripts
+
+The database setup scripts are located in `database/setup/`:
+
+1. `01_create_pdb.sql` – Creates and opens the project PDB.
+2. `02_create_user.sql` – Creates the PDB administrator and grants privileges.
+3. `03_tablespaces.sql` – Creates and configures the tablespaces.
+4. `04_archive_log.sql` – Documents ARCHIVELOG configuration and recovery area settings.
+5. `05_verify.sql` – Contains verification queries for the database configuration.
+
+    Evidence and Screenshots
+
+Screenshots documenting the Phase III configuration are stored in `screenshots/`, including:
+
+- Enterprise Manager dashboard.
+- PDB status verification.
+- Administrator connection verification.
+- Default and temporary tablespace verification.
+- Tablespace size and autoextend verification.
+- ARCHIVELOG mode verification.
+- HTTPS port verification.
+
+    Result
+
+The project PDB was successfully created and configured. The administrator account, tablespaces, ARCHIVELOG mode, and HTTPS port were verified using SQL queries and Enterprise Manager.
    
    
