@@ -1,0 +1,48 @@
+-- Nise Mensah | 20252IMA147 | Group C
+-- Vehicle Maintenance Tracking System
+
+ALTER TABLE VEHICLE_MODEL ADD CONSTRAINT pk_vehicle_model PRIMARY KEY (model_id) USING INDEX TABLESPACE VEHMAINT_IDX;
+ALTER TABLE VEHICLE_MODEL ADD CONSTRAINT uq_vehicle_model_model_name UNIQUE (model_name) USING INDEX TABLESPACE VEHMAINT_IDX;
+ALTER TABLE VEHICLE_TYPE ADD CONSTRAINT pk_vehicle_type PRIMARY KEY (vehicle_type_id) USING INDEX TABLESPACE VEHMAINT_IDX;
+ALTER TABLE VEHICLE_TYPE ADD CONSTRAINT uq_vehicle_type_vehicle_type_name UNIQUE (vehicle_type_name) USING INDEX TABLESPACE VEHMAINT_IDX;
+ALTER TABLE ROUTE_TYPE ADD CONSTRAINT pk_route_type PRIMARY KEY (route_type_id) USING INDEX TABLESPACE VEHMAINT_IDX;
+ALTER TABLE ROUTE_TYPE ADD CONSTRAINT uq_route_type_route_name UNIQUE (route_name) USING INDEX TABLESPACE VEHMAINT_IDX;
+ALTER TABLE WEATHER_CONDITION ADD CONSTRAINT pk_weather_condition PRIMARY KEY (weather_condition_id) USING INDEX TABLESPACE VEHMAINT_IDX;
+ALTER TABLE WEATHER_CONDITION ADD CONSTRAINT uq_weather_condition_weather_name UNIQUE (weather_name) USING INDEX TABLESPACE VEHMAINT_IDX;
+ALTER TABLE ROAD_CONDITION ADD CONSTRAINT pk_road_condition PRIMARY KEY (road_condition_id) USING INDEX TABLESPACE VEHMAINT_IDX;
+ALTER TABLE ROAD_CONDITION ADD CONSTRAINT uq_road_condition_road_condition_name UNIQUE (road_condition_name) USING INDEX TABLESPACE VEHMAINT_IDX;
+ALTER TABLE BRAKE_CONDITION ADD CONSTRAINT pk_brake_condition PRIMARY KEY (brake_condition_id) USING INDEX TABLESPACE VEHMAINT_IDX;
+ALTER TABLE BRAKE_CONDITION ADD CONSTRAINT uq_brake_condition_brake_condition_name UNIQUE (brake_condition_name) USING INDEX TABLESPACE VEHMAINT_IDX;
+ALTER TABLE MAINTENANCE_TYPE ADD CONSTRAINT pk_maintenance_type PRIMARY KEY (maintenance_type_id) USING INDEX TABLESPACE VEHMAINT_IDX;
+ALTER TABLE MAINTENANCE_TYPE ADD CONSTRAINT uq_maintenance_type_maintenance_type_name UNIQUE (maintenance_type_name) USING INDEX TABLESPACE VEHMAINT_IDX;
+ALTER TABLE VEHICLE ADD CONSTRAINT pk_vehicle PRIMARY KEY (vehicle_id) USING INDEX TABLESPACE VEHMAINT_IDX;
+ALTER TABLE VEHICLE ADD CONSTRAINT ck_vehicle_year_of_manufacture CHECK (year_of_manufacture BETWEEN 1886 AND 9999);
+ALTER TABLE VEHICLE ADD CONSTRAINT ck_vehicle_load_capacity CHECK (load_capacity > 0);
+ALTER TABLE VEHICLE_OPERATION ADD CONSTRAINT pk_vehicle_operation PRIMARY KEY (vehicle_id) USING INDEX TABLESPACE VEHMAINT_IDX;
+ALTER TABLE VEHICLE_OPERATION ADD CONSTRAINT ck_vehicle_operation_usage_hours CHECK (usage_hours >= 0);
+ALTER TABLE VEHICLE_OPERATION ADD CONSTRAINT ck_vehicle_operation_actual_load CHECK (actual_load >= 0);
+ALTER TABLE VEHICLE_OPERATION ADD CONSTRAINT ck_vehicle_operation_delivery_times CHECK (delivery_times >= 0);
+ALTER TABLE VEHICLE_HEALTH ADD CONSTRAINT pk_vehicle_health PRIMARY KEY (vehicle_id) USING INDEX TABLESPACE VEHMAINT_IDX;
+ALTER TABLE VEHICLE_HEALTH ADD CONSTRAINT ck_vehicle_health_tire_pressure CHECK (tire_pressure >= 0);
+ALTER TABLE VEHICLE_HEALTH ADD CONSTRAINT ck_vehicle_health_fuel_consumption CHECK (fuel_consumption >= 0);
+ALTER TABLE VEHICLE_HEALTH ADD CONSTRAINT ck_vehicle_health_battery_status CHECK (battery_status >= 0);
+ALTER TABLE VEHICLE_HEALTH ADD CONSTRAINT ck_vehicle_health_vibration_levels CHECK (vibration_levels >= 0);
+ALTER TABLE VEHICLE_HEALTH ADD CONSTRAINT ck_vehicle_health_oil_quality CHECK (oil_quality >= 0);
+ALTER TABLE VEHICLE_HEALTH ADD CONSTRAINT ck_vehicle_health_predictive_score CHECK (predictive_score >= 0 AND predictive_score < 1);
+ALTER TABLE MAINTENANCE_RECORD ADD CONSTRAINT pk_maintenance_record PRIMARY KEY (maintenance_record_id) USING INDEX TABLESPACE VEHMAINT_IDX;
+ALTER TABLE MAINTENANCE_RECORD ADD CONSTRAINT uq_maintenance_record_vehicle_id UNIQUE (vehicle_id) USING INDEX TABLESPACE VEHMAINT_IDX;
+ALTER TABLE MAINTENANCE_RECORD ADD CONSTRAINT ck_maintenance_record_maintenance_cost CHECK (maintenance_cost >= 0);
+ALTER TABLE MAINTENANCE_RECORD ADD CONSTRAINT ck_maintenance_record_failure_history CHECK (failure_history IN (0,1));
+ALTER TABLE MAINTENANCE_RECORD ADD CONSTRAINT ck_maintenance_record_anomalies_detected CHECK (anomalies_detected IN (0,1));
+ALTER TABLE MAINTENANCE_RECORD ADD CONSTRAINT ck_maintenance_record_maintenance_required CHECK (maintenance_required IN (0,1));
+ALTER TABLE MAINTENANCE_RECORD ADD CONSTRAINT ck_maintenance_record_downtime_maintenance CHECK (downtime_maintenance >= 0);
+ALTER TABLE VEHICLE ADD CONSTRAINT fk_vehicle_vehicle_model FOREIGN KEY (model_id) REFERENCES VEHICLE_MODEL (model_id);
+ALTER TABLE VEHICLE ADD CONSTRAINT fk_vehicle_vehicle_type FOREIGN KEY (vehicle_type_id) REFERENCES VEHICLE_TYPE (vehicle_type_id);
+ALTER TABLE VEHICLE_OPERATION ADD CONSTRAINT fk_vehicle_operation_vehicle FOREIGN KEY (vehicle_id) REFERENCES VEHICLE (vehicle_id) ON DELETE CASCADE;
+ALTER TABLE VEHICLE_HEALTH ADD CONSTRAINT fk_vehicle_health_vehicle FOREIGN KEY (vehicle_id) REFERENCES VEHICLE (vehicle_id) ON DELETE CASCADE;
+ALTER TABLE MAINTENANCE_RECORD ADD CONSTRAINT fk_maintenance_record_vehicle FOREIGN KEY (vehicle_id) REFERENCES VEHICLE (vehicle_id);
+ALTER TABLE VEHICLE_OPERATION ADD CONSTRAINT fk_vehicle_operation_route_type FOREIGN KEY (route_type_id) REFERENCES ROUTE_TYPE (route_type_id);
+ALTER TABLE VEHICLE_OPERATION ADD CONSTRAINT fk_vehicle_operation_weather_condition FOREIGN KEY (weather_condition_id) REFERENCES WEATHER_CONDITION (weather_condition_id);
+ALTER TABLE VEHICLE_OPERATION ADD CONSTRAINT fk_vehicle_operation_road_condition FOREIGN KEY (road_condition_id) REFERENCES ROAD_CONDITION (road_condition_id);
+ALTER TABLE VEHICLE_HEALTH ADD CONSTRAINT fk_vehicle_health_brake_condition FOREIGN KEY (brake_condition_id) REFERENCES BRAKE_CONDITION (brake_condition_id) ON DELETE SET NULL;
+ALTER TABLE MAINTENANCE_RECORD ADD CONSTRAINT fk_maintenance_record_maintenance_type FOREIGN KEY (maintenance_type_id) REFERENCES MAINTENANCE_TYPE (maintenance_type_id);
