@@ -219,3 +219,19 @@ an explicit cursor, BULK COLLECT and FORALL.
   Phase 5 Status: Completed
    
    
+   Phase 6 – Advanced Programming and Auditing
+
+This phase implemented weekday and public holiday restrictions,
+database triggers, autonomous audit logging, role-based security,
+SQL injection prevention, and SQL Trace performance analysis.
+
+### Phase 6 Deliverables
+
+- [Triggers and Functions](plsql/triggers/)
+- [Audit Log Queries](queries/31_verify_audit_log.sql)
+- [Test Scripts](tests/)
+- [SQL Trace and TKPROF Reports](trace/)
+- [Phase 6 Report](docs/phase6_report.pdf)
+- [Screenshots](screenshots/)
+
+  Phase 6 Status: Completed
