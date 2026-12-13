@@ -1,0 +1,76 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="PStYfUgHunxRh4L2B8O8">
+    <mxGraphModel dx="1597" dy="1432" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="C1ApEKxTuyq8yhKL7uqp-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="1. Dataset SourceKaggle • CC0 1.092,000 records • 27 columns" vertex="1">
+          <mxGeometry height="220" width="390" x="240" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="C1ApEKxTuyq8yhKL7uqp-2" edge="1" parent="1" source="C1ApEKxTuyq8yhKL7uqp-4" style="endArrow=none;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;endFill=0;startArrow=classic;startFill=1;" target="C1ApEKxTuyq8yhKL7uqp-1" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="390" y="320" as="sourcePoint" />
+            <mxPoint x="430" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="C1ApEKxTuyq8yhKL7uqp-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="2. Data Analysis and DesignData quality checksUNF → 3NF • ERD • DataDictionary" vertex="1">
+          <mxGeometry height="220" width="390" x="240" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="C1ApEKxTuyq8yhKL7uqp-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="&#xa;3. Oracle Database SetupProject PDB • NISE_ADMINTablespaces and storage&#xa;&#xa;" vertex="1">
+          <mxGeometry height="220" width="390" x="240" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="C1ApEKxTuyq8yhKL7uqp-6" edge="1" parent="1" source="C1ApEKxTuyq8yhKL7uqp-5" style="endArrow=none;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;startArrow=block;startFill=1;" target="C1ApEKxTuyq8yhKL7uqp-4" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.5745" as="geometry">
+            <mxPoint x="400" y="510" as="sourcePoint" />
+            <mxPoint x="450" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="C1ApEKxTuyq8yhKL7uqp-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="4. Data Cleaning and LoadingRaw CSV → Staging → CleanData11 normalized tables" vertex="1">
+          <mxGeometry height="220" width="390" x="240" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="C1ApEKxTuyq8yhKL7uqp-8" edge="1" parent="1" source="C1ApEKxTuyq8yhKL7uqp-7" style="endArrow=none;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;startArrow=block;startFill=1;" target="C1ApEKxTuyq8yhKL7uqp-5" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="400" y="1080" as="sourcePoint" />
+            <mxPoint x="450" y="1030" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="C1ApEKxTuyq8yhKL7uqp-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="5. PL/SQL Business LogicProcedures • Functions •PackagesCursors and analytical queries" vertex="1">
+          <mxGeometry height="220" width="390" x="240" y="1410" as="geometry" />
+        </mxCell>
+        <mxCell id="C1ApEKxTuyq8yhKL7uqp-10" edge="1" parent="1" source="C1ApEKxTuyq8yhKL7uqp-9" style="endArrow=none;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;startArrow=block;startFill=1;" target="C1ApEKxTuyq8yhKL7uqp-7" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.6825" as="geometry">
+            <mxPoint x="400" y="1160" as="sourcePoint" />
+            <mxPoint x="450" y="1110" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="C1ApEKxTuyq8yhKL7uqp-11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="6. Security and AuditingTriggers • Roles • Audit LogsSQL injection protection" vertex="1">
+          <mxGeometry height="220" width="390" x="240" y="1770" as="geometry" />
+        </mxCell>
+        <mxCell id="C1ApEKxTuyq8yhKL7uqp-12" edge="1" parent="1" source="C1ApEKxTuyq8yhKL7uqp-11" style="endArrow=none;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;startArrow=block;startFill=1;" target="C1ApEKxTuyq8yhKL7uqp-9" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="400" y="1760" as="sourcePoint" />
+            <mxPoint x="450" y="1710" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="C1ApEKxTuyq8yhKL7uqp-13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="7. Oracle APEX InnovationRead-only database viewsKPI cards • Charts • Interactivereport" vertex="1">
+          <mxGeometry height="220" width="390" x="240" y="2150" as="geometry" />
+        </mxCell>
+        <mxCell id="C1ApEKxTuyq8yhKL7uqp-14" edge="1" parent="1" source="C1ApEKxTuyq8yhKL7uqp-13" style="endArrow=none;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;startArrow=block;startFill=1;" target="C1ApEKxTuyq8yhKL7uqp-11" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="400" y="2150" as="sourcePoint" />
+            <mxPoint x="450" y="2100" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="C1ApEKxTuyq8yhKL7uqp-15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="8. Final Results92,000 vehicles70,655 require maintenance21,345 do not requiremaintenance" vertex="1">
+          <mxGeometry height="220" width="390" x="240" y="2520" as="geometry" />
+        </mxCell>
+        <mxCell id="C1ApEKxTuyq8yhKL7uqp-16" edge="1" parent="1" source="C1ApEKxTuyq8yhKL7uqp-15" style="endArrow=none;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;entryX=0.5;entryY=1;entryDx=0;entryDy=0;startArrow=block;startFill=1;" target="C1ApEKxTuyq8yhKL7uqp-13" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.5293" as="geometry">
+            <mxPoint x="400" y="2370" as="sourcePoint" />
+            <mxPoint x="450" y="2320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
